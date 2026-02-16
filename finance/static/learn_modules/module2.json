@@ -1,0 +1,84 @@
+{
+  "moduleId": 2,
+  "title": "Savings & Banking",
+  "totalScreens": 11,
+  "screens": [
+    {
+      "screenId": 1,
+      "title": "Intro to Saving & Banking",
+      "content": "Banking is the starting point of managing your money safely. Savings protect you, investing grows you.",
+      "tip": "Stability before growth.",
+      "example": ""
+    },
+    {
+      "screenId": 2,
+      "title": "What Is Saving?",
+      "content": "Saving means putting money aside for future use. You save for emergencies, goals, and peace of mind.",
+      "tip": "Saving is step 1. Investing is step 2.",
+      "example": ""
+    },
+    {
+      "screenId": 3,
+      "title": "Why Saving Matters",
+      "content": "Savings protect you from unexpected problems — health issues, job loss, or sudden expenses.",
+      "tip": "",
+      "example": "A ₹10,000 emergency can be a small inconvenience OR a crisis depending on savings."
+    },
+    {
+      "screenId": 4,
+      "title": "Where to Save Money?",
+      "content": "You can save in accounts like Savings Account, Fixed Deposit, Recurring Deposit, or short-term debt funds.",
+      "tip": "Keep emergency fund liquid — easy to withdraw.",
+      "example": ""
+    },
+    {
+      "screenId": 5,
+      "title": "Savings Account Basics",
+      "content": "A savings account holds money you need quick access to. Low returns but very safe.",
+      "tip": "Use one account for expenses, one for savings.",
+      "example": ""
+    },
+    {
+      "screenId": 6,
+      "title": "FD & RD",
+      "content": "FD means invest once for stable returns. RD means monthly investing — ideal for building habits.",
+      "tip": "",
+      "example": "₹2,000 monthly RD → ₹24,000/year + interest."
+    },
+    {
+      "screenId": 7,
+      "title": "Emergency Fund",
+      "content": "Your financial shield. Store 3–6 months of expenses in a safe place.",
+      "tip": "Game-changer for peace of mind.",
+      "example": ""
+    },
+    {
+      "screenId": 8,
+      "title": "What Is a Credit Score?",
+      "content": "A 3-digit number (300–900) showing how trustworthy you are with loans. High score = easier loans and lower interest.",
+      "tip": "Pay bills on time → score jumps.",
+      "example": ""
+    },
+    {
+      "screenId": 9,
+      "title": "Good Debt vs Bad Debt",
+      "content": "Good debt increases earning ability. Bad debt funds lifestyle expenses.",
+      "tip": "",
+      "example": "Buying a phone on EMI = bad debt."
+    },
+    {
+      "screenId": 10,
+      "title": "Banking Safety Tips",
+      "content": "Never share OTP, avoid random links, use official apps, and avoid public WiFi.",
+      "tip": "Scams target beginners — stay alert.",
+      "example": ""
+    },
+    {
+      "screenId": 11,
+      "title": "Module Summary",
+      "content": "Save before you invest. Build an emergency fund. Maintain credit score. Avoid bad debt.",
+      "tip": "",
+      "example": ""
+    }
+  ]
+}

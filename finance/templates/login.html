@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="flex justify-center items-center py-20 animate-fadeIn">
+    <div class="bg-white/70 dark:bg-slate-800/60 backdrop-blur-xl border border-slate-200 dark:border-slate-700 
+                shadow-xl rounded-2xl p-10 w-full max-w-md">
+
+        <h2 class="text-3xl font-extrabold text-center text-slate-900 dark:text-slate-100 mb-6">
+            Welcome Back 👋
+        </h2>
+
+        <form method="POST" class="space-y-5">
+
+            <!-- Email -->
+            <div>
+                <label class="block text-sm text-slate-600 dark:text-slate-300 mb-1">Email</label>
+                <div class="relative">
+                    <input type="email" name="email" required
+                        class="w-full bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 
+                               rounded-lg px-4 py-2 pl-10 focus:ring-2 focus:ring-indigo-500 outline-none"
+                        placeholder="you@example.com">
+                    <span class="absolute left-3 top-2.5 text-slate-400">📧</span>
+                </div>
+            </div>
+
+            <!-- Password -->
+            <div>
+                <label class="block text-sm text-slate-600 dark:text-slate-300 mb-1">Password</label>
+                <div class="relative">
+                    <input type="password" name="password" id="login-pass" required
+                        class="w-full bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 
+                               rounded-lg px-4 py-2 pl-10 pr-10 focus:ring-2 focus:ring-indigo-500 outline-none"
+                        placeholder="••••••••">
+                    <span class="absolute left-3 top-2.5 text-slate-400">🔒</span>
+
+                    <!-- Toggle eye -->
+                    <span onclick="toggleLoginPass()" 
+                          class="absolute right-3 top-2.5 text-slate-400 cursor-pointer select-none">👁️</span>
+                </div>
+            </div>
+
+            <!-- Login button -->
+            <button type="submit"
+                class="w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg shadow-md transition">
+                Login
+            </button>
+        </form>
+
+        <p class="text-center text-sm text-slate-600 dark:text-slate-300 mt-4">
+            Don't have an account?
+            <a href="{{ url_for('auth.register') }}" class="text-indigo-600 hover:underline">Sign Up</a>
+        </p>
+
+    </div>
+</div>
+
+<script>
+function toggleLoginPass() {
+    const p = document.getElementById("login-pass");
+    p.type = p.type === "password" ? "text" : "password";
+}
+</script>
+
+{% endblock %}

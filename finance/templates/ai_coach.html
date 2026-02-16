@@ -1,0 +1,406 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+    /* Custom styles for AI Coach */
+    .chat-message {
+        animation: fadeIn 0.3s ease-in;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .typing-indicator {
+        display: inline-block;
+    }
+    
+    .typing-indicator span {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background-color: #3b82f6;
+        margin: 0 2px;
+        animation: typing 1.4s infinite;
+    }
+    
+    .typing-indicator span:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+    
+    .typing-indicator span:nth-child(3) {
+        animation-delay: 0.4s;
+    }
+    
+    @keyframes typing {
+        0%, 60%, 100% { transform: translateY(0); }
+        30% { transform: translateY(-10px); }
+    }
+    
+    /* Markdown styling */
+    .ai-message h2 {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-top: 1rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .ai-message h3 {
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-top: 0.75rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .ai-message ul {
+        list-style-type: disc;
+        margin-left: 1.5rem;
+        margin-top: 0.5rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .ai-message ol {
+        list-style-type: decimal;
+        margin-left: 1.5rem;
+        margin-top: 0.5rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .ai-message li {
+        margin-bottom: 0.25rem;
+    }
+    
+    .ai-message strong {
+        font-weight: 600;
+        color: #1f2937;
+    }
+    
+    .ai-message p {
+        margin-bottom: 0.75rem;
+    }
+    
+    .ai-message code {
+        background-color: #f3f4f6;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-family: monospace;
+        font-size: 0.9em;
+    }
+</style>
+
+<div class="max-w-4xl mx-auto">
+    <div class="flex justify-between items-center mb-6">
+        <div>
+            <h1 class="text-3xl font-bold mb-2">💰 AI Money Coach</h1>
+            <p class="text-gray-600">
+                Ask anything about money — explained in simple, beginner-friendly terms.
+            </p>
+        </div>
+        <button onclick="clearChat()" 
+                class="px-4 py-2 text-sm bg-red-500 text-white rounded-lg hover:bg-red-600 transition">
+            🗑️ Clear Chat
+        </button>
+    </div>
+
+    <!-- Suggested Questions -->
+    <div id="suggestions" class="mb-6">
+        <p class="text-sm font-semibold text-gray-700 mb-2">💡 Try asking:</p>
+        <div class="flex flex-wrap gap-2">
+            <button onclick="askQuestion('Explain SIP in simple words')" 
+                    class="px-3 py-1 text-sm bg-blue-100 text-blue-700 rounded-full hover:bg-blue-200 transition">
+                Explain SIP in simple words
+            </button>
+            <button onclick="askQuestion('How do I start investing with ₹1000?')" 
+                    class="px-3 py-1 text-sm bg-blue-100 text-blue-700 rounded-full hover:bg-blue-200 transition">
+                How do I start investing with ₹1000?
+            </button>
+            <button onclick="askQuestion('What is an emergency fund?')" 
+                    class="px-3 py-1 text-sm bg-blue-100 text-blue-700 rounded-full hover:bg-blue-200 transition">
+                What is an emergency fund?
+            </button>
+            <button onclick="askQuestion('Should I invest in stocks or mutual funds?')" 
+                    class="px-3 py-1 text-sm bg-blue-100 text-blue-700 rounded-full hover:bg-blue-200 transition">
+                Should I invest in stocks or mutual funds?
+            </button>
+        </div>
+    </div>
+
+    <!-- Chat Box -->
+    <div id="chatBox"
+         class="bg-white shadow-lg rounded-xl p-6 h-[500px] overflow-y-auto border mb-4">
+
+        <!-- Welcome Message -->
+        <div class="chat-message mb-4">
+            <div class="flex items-start gap-3">
+                <div class="flex-shrink-0 w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                    🤖
+                </div>
+                <div class="flex-1">
+                    <div class="inline-block bg-blue-50 text-gray-800 px-4 py-3 rounded-lg text-left max-w-[85%]">
+                        <p class="font-semibold mb-1">👋 Hi! I'm your AI Money Coach</p>
+                        <p class="text-sm">I can help you understand:</p>
+                        <ul class="text-sm mt-2 space-y-1">
+                            <li>✅ Investing basics (SIP, mutual funds, stocks)</li>
+                            <li>✅ Budgeting and saving strategies</li>
+                            <li>✅ Tax planning tips</li>
+                            <li>✅ Insurance and emergency funds</li>
+                        </ul>
+                        <p class="text-sm mt-2">Ask me anything!</p>
+                    </div>
+                    <div class="text-xs text-gray-400 mt-1">Just now</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Input Area -->
+    <div class="bg-white shadow-lg rounded-xl p-4 border">
+        <div class="flex gap-3">
+            <input id="userInput" 
+                   type="text" 
+                   placeholder="Type your question... (e.g., 'What is SIP?')"
+                   maxlength="500"
+                   class="flex-1 border px-4 py-3 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                   onkeypress="handleKeyPress(event)">
+
+            <button onclick="sendMessage()"
+                    id="sendBtn"
+                    class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition font-semibold disabled:bg-gray-400 disabled:cursor-not-allowed">
+                Send 📤
+            </button>
+        </div>
+        <div class="text-xs text-gray-500 mt-2">
+            <span id="charCount">0</span>/500 characters
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+<script>
+    // Track if currently waiting for response
+    let isWaiting = false;
+
+    // Character counter
+    document.getElementById('userInput').addEventListener('input', function() {
+        const count = this.value.length;
+        document.getElementById('charCount').textContent = count;
+        
+        if (count > 450) {
+            document.getElementById('charCount').classList.add('text-red-600');
+        } else {
+            document.getElementById('charCount').classList.remove('text-red-600');
+        }
+    });
+
+    // Handle Enter key press
+    function handleKeyPress(event) {
+        if (event.key === 'Enter' && !event.shiftKey) {
+            event.preventDefault();
+            sendMessage();
+        }
+    }
+
+    // Ask predefined question
+    function askQuestion(question) {
+        document.getElementById('userInput').value = question;
+        sendMessage();
+    }
+
+    // Clear chat
+    async function clearChat() {
+        if (!confirm('Are you sure you want to clear the chat history?')) {
+            return;
+        }
+
+        try {
+            await fetch('/api/ai-coach/clear', { method: 'POST' });
+            
+            const chatBox = document.getElementById('chatBox');
+            chatBox.innerHTML = `
+                <div class="chat-message mb-4">
+                    <div class="flex items-start gap-3">
+                        <div class="flex-shrink-0 w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                            🤖
+                        </div>
+                        <div class="flex-1">
+                            <div class="inline-block bg-blue-50 text-gray-800 px-4 py-3 rounded-lg text-left max-w-[85%]">
+                                <p class="font-semibold mb-1">👋 Chat cleared! What would you like to know?</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('suggestions').classList.remove('hidden');
+        } catch (err) {
+            console.error('Failed to clear chat:', err);
+        }
+    }
+
+    // Send message
+    async function sendMessage() {
+        const input = document.getElementById('userInput');
+        const chat = document.getElementById('chatBox');
+        const sendBtn = document.getElementById('sendBtn');
+
+        const text = input.value.trim();
+        if (!text || isWaiting) return;
+
+        // Hide suggestions after first message
+        document.getElementById('suggestions').classList.add('hidden');
+
+        // Disable input while waiting
+        isWaiting = true;
+        sendBtn.disabled = true;
+        input.disabled = true;
+
+        // Add user message
+        const timestamp = new Date().toLocaleTimeString('en-US', { 
+            hour: '2-digit', 
+            minute: '2-digit' 
+        });
+
+        chat.innerHTML += `
+            <div class="chat-message mb-4">
+                <div class="flex items-end gap-3 justify-end">
+                    <div class="flex-1 text-right">
+                        <div class="inline-block bg-blue-600 text-white px-4 py-3 rounded-lg max-w-[85%] text-left">
+                            ${escapeHtml(text)}
+                        </div>
+                        <div class="text-xs text-gray-400 mt-1">${timestamp}</div>
+                    </div>
+                    <div class="flex-shrink-0 w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white">
+                        👤
+                    </div>
+                </div>
+            </div>
+        `;
+
+        input.value = "";
+        document.getElementById('charCount').textContent = '0';
+        chat.scrollTop = chat.scrollHeight;
+
+        // Add typing indicator
+        const typingId = 'typing-' + Date.now();
+        chat.innerHTML += `
+            <div id="${typingId}" class="chat-message mb-4">
+                <div class="flex items-start gap-3">
+                    <div class="flex-shrink-0 w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                        🤖
+                    </div>
+                    <div class="flex-1">
+                        <div class="inline-block bg-gray-100 px-4 py-3 rounded-lg">
+                            <div class="typing-indicator">
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+        chat.scrollTop = chat.scrollHeight;
+
+        try {
+            const response = await fetch("/api/ai-coach", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ message: text })
+            });
+
+            const data = await response.json();
+
+            // Remove typing indicator
+            document.getElementById(typingId).remove();
+
+            // Render AI response with markdown
+            const aiTimestamp = new Date().toLocaleTimeString('en-US', { 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            });
+
+            if (data.error) {
+                chat.innerHTML += `
+                    <div class="chat-message mb-4">
+                        <div class="flex items-start gap-3">
+                            <div class="flex-shrink-0 w-8 h-8 bg-red-100 rounded-full flex items-center justify-center">
+                                ⚠️
+                            </div>
+                            <div class="flex-1">
+                                <div class="inline-block bg-red-50 text-red-900 px-4 py-3 rounded-lg text-left max-w-[85%]">
+                                    ${escapeHtml(data.error)}
+                                </div>
+                                <div class="text-xs text-gray-400 mt-1">${aiTimestamp}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                // Use marked.js for better markdown rendering
+                const htmlContent = marked.parse(data.reply);
+                
+                chat.innerHTML += `
+                    <div class="chat-message mb-4">
+                        <div class="flex items-start gap-3">
+                            <div class="flex-shrink-0 w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                                🤖
+                            </div>
+                            <div class="flex-1">
+                                <div class="inline-block bg-gray-50 text-gray-800 px-4 py-3 rounded-lg text-left max-w-[85%] ai-message">
+                                    ${htmlContent}
+                                </div>
+                                <div class="text-xs text-gray-400 mt-1">${aiTimestamp}</div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            chat.scrollTop = chat.scrollHeight;
+
+        } catch (err) {
+            // Remove typing indicator
+            document.getElementById(typingId)?.remove();
+            
+            chat.innerHTML += `
+                <div class="chat-message mb-4">
+                    <div class="flex items-start gap-3">
+                        <div class="flex-shrink-0 w-8 h-8 bg-red-100 rounded-full flex items-center justify-center">
+                            ❌
+                        </div>
+                        <div class="flex-1">
+                            <div class="inline-block bg-red-50 text-red-900 px-4 py-3 rounded-lg text-left max-w-[85%]">
+                                <strong>Connection Error</strong><br>
+                                Unable to reach the server. Please check your internet connection and try again.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            chat.scrollTop = chat.scrollHeight;
+        } finally {
+            // Re-enable input
+            isWaiting = false;
+            sendBtn.disabled = false;
+            input.disabled = false;
+            input.focus();
+        }
+    }
+
+    // Escape HTML to prevent XSS
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    // Focus input on page load
+    document.getElementById('userInput').focus();
+</script>
+
+{% endblock %}

@@ -1,0 +1,91 @@
+{
+  "moduleId": 12,
+  "title": "Tools, Calculators, Resources",
+  "totalScreens": 12,
+  "screens": [
+    {
+      "screenId": 1,
+      "title": "Welcome to Tools & Resources",
+      "content": "These tools make investing easier and stress-free. Beginners and experts both rely on them.",
+      "tip": "Bookmark the tools you use daily.",
+      "example": ""
+    },
+    {
+      "screenId": 2,
+      "title": "Screener.in",
+      "content": "Best platform for fundamental analysis. Shows financials, ratios, and growth trends.",
+      "tip": "Free, simple, complete.",
+      "example": ""
+    },
+    {
+      "screenId": 3,
+      "title": "TradingView",
+      "content": "Best charting platform for technical analysis. Offers support/resistance, trends, and indicators.",
+      "tip": "Free plan is enough for beginners.",
+      "example": ""
+    },
+    {
+      "screenId": 4,
+      "title": "MoneyControl",
+      "content": "Useful for market news, results, stock history, and sector updates.",
+      "tip": "Use watchlists to track your favorite stocks.",
+      "example": ""
+    },
+    {
+      "screenId": 5,
+      "title": "Groww / Zerodha",
+      "content": "Broker apps used to invest in stocks and mutual funds and track portfolios.",
+      "tip": "Zerodha = pro. Groww = beginner-friendly.",
+      "example": ""
+    },
+    {
+      "screenId": 6,
+      "title": "Mutual Fund Calculator",
+      "content": "Shows how SIP grows over time through compounding.",
+      "tip": "",
+      "example": "₹3,000 SIP @12% → ~₹7 lakhs in 10 years."
+    },
+    {
+      "screenId": 7,
+      "title": "CAGR Calculator",
+      "content": "CAGR means Compounded Annual Growth Rate. It helps compare investments fairly.",
+      "tip": "Higher CAGR means faster growth.",
+      "example": ""
+    },
+    {
+      "screenId": 8,
+      "title": "Risk Profile Test",
+      "content": "Shows if you are conservative, moderate, or aggressive. Helps determine ideal investments.",
+      "tip": "Your portfolio depends on your risk profile.",
+      "example": ""
+    },
+    {
+      "screenId": 9,
+      "title": "Expense Ratio Checker",
+      "content": "Shows how much fee a mutual fund charges. Lower expense ratios give better long-term returns.",
+      "tip": "Index funds have the lowest expense ratio.",
+      "example": ""
+    },
+    {
+      "screenId": 10,
+      "title": "News Alerts & Market Triggers",
+      "content": "Set alerts for results, budget, RBI meetings, and global news.",
+      "tip": "Notifications help you stay ahead.",
+      "example": ""
+    },
+    {
+      "screenId": 11,
+      "title": "Research Checklist",
+      "content": "Before investing, check business model, debt, moat, management quality, and valuation.",
+      "tip": "This 5-step checklist saves beginners from bad stocks.",
+      "example": ""
+    },
+    {
+      "screenId": 12,
+      "title": "Module Summary",
+      "content": "Use the right tools. Track markets smartly. Compare funds. Know your risk.",
+      "tip": "",
+      "example": ""
+    }
+  ]
+}

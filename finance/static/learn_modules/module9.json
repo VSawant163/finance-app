@@ -1,0 +1,91 @@
+{
+  "moduleId": 9,
+  "title": "Derivatives (F&O)",
+  "totalScreens": 12,
+  "screens": [
+    {
+      "screenId": 1,
+      "title": "What Are Derivatives?",
+      "content": "Derivatives are financial contracts whose value comes from an underlying asset such as Nifty, stocks, or currency.",
+      "tip": "F&O is advanced — beginners should learn before trading.",
+      "example": ""
+    },
+    {
+      "screenId": 2,
+      "title": "Futures Explained",
+      "content": "A futures contract allows you to buy or sell an asset at a fixed price in the future.",
+      "tip": "",
+      "example": "Agreeing to buy Nifty at 22,000 next month regardless of actual price."
+    },
+    {
+      "screenId": 3,
+      "title": "Options Explained",
+      "content": "Options give the right, but not obligation, to buy or sell. Two types: Call and Put.",
+      "tip": "Options are powerful but risky.",
+      "example": ""
+    },
+    {
+      "screenId": 4,
+      "title": "What Is a Call Option?",
+      "content": "A call option is bullish. Buy a call if you expect price to rise.",
+      "tip": "",
+      "example": "Buying Reliance 2400 CE means expecting Reliance to rise above 2400."
+    },
+    {
+      "screenId": 5,
+      "title": "What Is a Put Option?",
+      "content": "A put option is bearish. Buy a put if you expect price to fall.",
+      "tip": "",
+      "example": "Buying Nifty 21000 PE means you expect the market to fall."
+    },
+    {
+      "screenId": 6,
+      "title": "Premium & Strike Price",
+      "content": "The strike price is the option’s price level. Premium is the cost of buying the option.",
+      "tip": "",
+      "example": "Premium of ₹100 means you pay ₹100 × lot size."
+    },
+    {
+      "screenId": 7,
+      "title": "Lot Size",
+      "content": "Options and futures are traded in fixed quantities defined as lot size.",
+      "tip": "F&O requires more capital.",
+      "example": "Nifty lot size = 50. Bank Nifty = 15."
+    },
+    {
+      "screenId": 8,
+      "title": "ITM, ATM, OTM Explained",
+      "content": "Options can be in-the-money (ITM), at-the-money (ATM), or out-of-the-money (OTM).",
+      "tip": "ITM options move fastest.",
+      "example": ""
+    },
+    {
+      "screenId": 9,
+      "title": "Why F&O Is Risky",
+      "content": "F&O is risky due to leverage, time decay, and volatility.",
+      "tip": "",
+      "example": "Option premium can fall to zero in one day."
+    },
+    {
+      "screenId": 10,
+      "title": "Margin Requirements",
+      "content": "Futures require margin money as security. Margin increases in volatile markets.",
+      "tip": "Always check margin before trading.",
+      "example": ""
+    },
+    {
+      "screenId": 11,
+      "title": "Hedging Basics",
+      "content": "F&O can be used to reduce risk.",
+      "tip": "Hedging is like insurance for your portfolio.",
+      "example": "Buy stock + Buy Put = protection."
+    },
+    {
+      "screenId": 12,
+      "title": "Module Summary",
+      "content": "Futures = obligation. Options = right. Calls are bullish; puts are bearish. F&O is very risky for beginners.",
+      "tip": "",
+      "example": ""
+    }
+  ]
+}

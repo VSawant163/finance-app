@@ -1,0 +1,91 @@
+{
+  "moduleId": 10,
+  "title": "Macroeconomics & Portfolio Management",
+  "totalScreens": 12,
+  "screens": [
+    {
+      "screenId": 1,
+      "title": "What Is Macroeconomics?",
+      "content": "Macroeconomics studies inflation, GDP, interest rates, and global markets. These factors influence the entire financial system.",
+      "tip": "Even stock prices depend on macro news.",
+      "example": ""
+    },
+    {
+      "screenId": 2,
+      "title": "GDP Basics",
+      "content": "GDP is the total value of goods and services a country produces. Growing GDP indicates a booming economy.",
+      "tip": "",
+      "example": "India's high GDP growth boosts markets."
+    },
+    {
+      "screenId": 3,
+      "title": "Inflation & Its Impact",
+      "content": "Inflation reduces the value of money. High inflation lowers market returns. Low inflation supports stable growth.",
+      "tip": "RBI raises interest rates to control inflation.",
+      "example": ""
+    },
+    {
+      "screenId": 4,
+      "title": "What Is RBI Monetary Policy?",
+      "content": "RBI controls interest rates, money supply, and banking regulation. Rate cuts usually boost markets.",
+      "tip": "",
+      "example": "When RBI cuts rates, markets typically rise."
+    },
+    {
+      "screenId": 5,
+      "title": "Fiscal Policy Basics",
+      "content": "Government decisions on taxation, spending, and infrastructure shape the economy.",
+      "tip": "Budget announcements strongly affect specific sectors.",
+      "example": ""
+    },
+    {
+      "screenId": 6,
+      "title": "Global Market Impact",
+      "content": "Indian markets move with global trends. U.S., China, and Europe influence Nifty direction.",
+      "tip": "",
+      "example": "If the U.S. market crashes, Nifty usually dips."
+    },
+    {
+      "screenId": 7,
+      "title": "What Are Bonds?",
+      "content": "Bonds are loans given to governments or companies. They carry lower risk and lower returns.",
+      "tip": "Bonds perform well when stocks fall.",
+      "example": ""
+    },
+    {
+      "screenId": 8,
+      "title": "Yield Curve Explained",
+      "content": "The yield curve shows interest rates for different time periods. Normal curve is healthy; inverted curve can signal recession.",
+      "tip": "This is an advanced but powerful investing concept.",
+      "example": ""
+    },
+    {
+      "screenId": 9,
+      "title": "Portfolio Diversification",
+      "content": "Diversification reduces risk by spreading investments across equity, debt, gold, and cash.",
+      "tip": "",
+      "example": "When stocks fall, gold often rises."
+    },
+    {
+      "screenId": 10,
+      "title": "Risk Profiling",
+      "content": "Your investment style depends on your risk appetite: conservative, moderate, or aggressive.",
+      "tip": "Young investors can generally take more risk.",
+      "example": ""
+    },
+    {
+      "screenId": 11,
+      "title": "Rebalancing Portfolio",
+      "content": "Rebalancing means adjusting your asset allocation once a year to match your goals.",
+      "tip": "Rebalancing protects you from market bubbles.",
+      "example": ""
+    },
+    {
+      "screenId": 12,
+      "title": "Module Summary",
+      "content": "Economics drives markets. Inflation and interest rates are key. Diversify smartly. Rebalance yearly.",
+      "tip": "",
+      "example": ""
+    }
+  ]
+}

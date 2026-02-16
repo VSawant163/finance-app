@@ -1,0 +1,91 @@
+{
+  "moduleId": 6,
+  "title": "How to Start Investing",
+  "totalScreens": 12,
+  "screens": [
+    {
+      "screenId": 1,
+      "title": "How to Begin Your Stock Market Journey",
+      "content": "Starting is simple. You only need basic tools, discipline, and a long-term mindset.",
+      "tip": "Don’t wait for perfect timing — it doesn’t exist.",
+      "example": ""
+    },
+    {
+      "screenId": 2,
+      "title": "What Is a Demat Account?",
+      "content": "A Demat account stores shares digitally, just like a bank account stores money.",
+      "tip": "Groww, Zerodha, and Upstox are beginner-friendly.",
+      "example": ""
+    },
+    {
+      "screenId": 3,
+      "title": "What Is a Trading Account?",
+      "content": "A trading account is used to buy or sell shares. Demat stores shares after purchase.",
+      "tip": "",
+      "example": "Buy Reliance → Trading executes the order; Demat stores the shares."
+    },
+    {
+      "screenId": 4,
+      "title": "How to Choose a Broker",
+      "content": "Check low brokerage, good UI, reliable support, and fast order execution.",
+      "tip": "Zerodha = pro users; Groww = beginners.",
+      "example": ""
+    },
+    {
+      "screenId": 5,
+      "title": "Step-by-Step: Buying a Stock",
+      "content": "Steps: Add money → Search stock → Choose quantity → Place order → Shares arrive in Demat.",
+      "tip": "Start with small amounts.",
+      "example": ""
+    },
+    {
+      "screenId": 6,
+      "title": "Long-Term vs Short-Term",
+      "content": "Long-term investing is low stress and high return. Short-term is risky and emotional.",
+      "tip": "",
+      "example": "₹10,000 in HDFC Bank in 2003 → ₹3.5 lakhs today."
+    },
+    {
+      "screenId": 7,
+      "title": "What Is a Watchlist?",
+      "content": "A watchlist is a group of stocks you track regularly.",
+      "tip": "Add 10–15 stable companies first.",
+      "example": ""
+    },
+    {
+      "screenId": 8,
+      "title": "Market Orders vs Limit Orders",
+      "content": "Market order buys at current price. Limit order buys at your chosen price.",
+      "tip": "Use limit orders for safer entries.",
+      "example": ""
+    },
+    {
+      "screenId": 9,
+      "title": "Taxes on Investing",
+      "content": "Long-term tax (after 1 year) = 10%. Short-term tax = 15%.",
+      "tip": "Don’t sell early unless necessary.",
+      "example": ""
+    },
+    {
+      "screenId": 10,
+      "title": "Common Beginner Mistakes",
+      "content": "Mistakes include following random tips, buying hype stocks, and panic selling.",
+      "tip": "Emotion kills returns faster than crashes.",
+      "example": ""
+    },
+    {
+      "screenId": 11,
+      "title": "Your First Portfolio",
+      "content": "Start with 1–2 index funds, 2–4 large-cap stocks, and monthly SIP.",
+      "tip": "Keep 80% safe, 20% experimental.",
+      "example": ""
+    },
+    {
+      "screenId": 12,
+      "title": "Module Summary",
+      "content": "You need Demat + Trading accounts. Start slow, stay consistent, build a watchlist, and avoid hype.",
+      "tip": "",
+      "example": ""
+    }
+  ]
+}

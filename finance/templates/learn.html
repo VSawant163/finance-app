@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="animate-fadeIn">
+
+  <!-- Page header -->
+  <div class="mb-8">
+    <h1 class="text-3xl font-extrabold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+      📘 Learn & Grow
+    </h1>
+    <p class="text-slate-600 dark:text-slate-300 mt-2">
+      Explore modules and continue your financial learning journey.
+    </p>
+  </div>
+
+  <!-- Modules grid -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+    {% for module_id in modules %}
+
+      {% set completed = progress_data.get(module_id|string, []) %}
+      {% set total = totals[module_id] %}
+      {% set done = completed|length %}
+      {% set percent = ((done / total * 100) | round(0)) %}
+
+      <a href="{{ url_for('main.module_view', module_id=module_id) }}"
+         class="group bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 shadow-sm hover:shadow-md hover:border-indigo-500 transition relative overflow-hidden">
+
+        <!-- top right floating badge -->
+        {% if percent == 100 %}
+          <span class="absolute top-3 right-3 bg-green-600 text-white text-xs px-3 py-1 rounded-full shadow">
+            ✓ Completed
+          </span>
+        {% elif percent > 0 %}
+          <span class="absolute top-3 right-3 bg-blue-600 text-white text-xs px-3 py-1 rounded-full shadow">
+            In Progress
+          </span>
+        {% else %}
+          <span class="absolute top-3 right-3 bg-slate-500 text-white text-xs px-3 py-1 rounded-full shadow">
+            Start
+          </span>
+        {% endif %}
+
+        <!-- Title -->
+        <h2 class="text-xl font-semibold text-slate-900 dark:text-slate-100 mb-4 group-hover:text-indigo-600 transition">
+          Module {{ module_id }}
+        </h2>
+
+        <!-- Progress Ring -->
+        <div class="flex items-center justify-center my-4">
+          <div class="relative w-24 h-24">
+            <svg class="w-full h-full transform -rotate-90">
+              <!-- Background circle -->
+              <circle cx="50%" cy="50%" r="40%"
+                      stroke="#E2E8F0"
+                      stroke-width="8"
+                      fill="transparent" />
+              
+              <!-- Progress circle -->
+              <circle cx="50%" cy="50%" r="40%"
+                      stroke="#6366F1"
+                      stroke-width="8"
+                      fill="transparent"
+                      stroke-dasharray="251.2"
+                      stroke-dashoffset="{{ 251.2 - (251.2 * percent / 100) }}"
+                      stroke-linecap="round"
+                      class="transition-all duration-500" />
+            </svg>
+
+            <div class="absolute inset-0 flex items-center justify-center">
+              <span class="text-lg font-bold text-slate-900 dark:text-slate-100">
+                {{ percent }}%
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress text -->
+        <p class="text-sm text-slate-500 dark:text-slate-300 text-center">
+          {{ done }} / {{ total }} screens completed
+        </p>
+
+      </a>
+
+    {% endfor %}
+
+  </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,105 @@
+{
+  "moduleId": 7,
+  "title": "Fundamental Analysis",
+  "totalScreens": 14,
+  "screens": [
+    {
+      "screenId": 1,
+      "title": "What Is Fundamental Analysis?",
+      "content": "Fundamental Analysis (FA) means checking if a company is strong, profitable, and worth investing in.",
+      "tip": "Think of FA as a company health checkup.",
+      "example": ""
+    },
+    {
+      "screenId": 2,
+      "title": "Why Fundamental Analysis Matters",
+      "content": "Strong companies survive crashes, grow profits, and create long-term wealth.",
+      "tip": "",
+      "example": "Asian Paints has grown for decades due to strong fundamentals."
+    },
+    {
+      "screenId": 3,
+      "title": "Financial Statements Overview",
+      "content": "Companies publish three key reports: Balance Sheet, Income Statement, and Cash Flow Statement.",
+      "tip": "All reports are available for free on Screener.in.",
+      "example": ""
+    },
+    {
+      "screenId": 4,
+      "title": "Balance Sheet Basics",
+      "content": "The balance sheet shows what the company owns (assets) and owes (liabilities).",
+      "tip": "",
+      "example": "High debt indicates a risky company."
+    },
+    {
+      "screenId": 5,
+      "title": "Income Statement Basics",
+      "content": "Shows revenue, profit, and expenses. Focus on revenue and profit growth.",
+      "tip": "Consistent growth = strong business.",
+      "example": ""
+    },
+    {
+      "screenId": 6,
+      "title": "Cash Flow Statement",
+      "content": "Shows real cash movement. A profitable company can still have negative cash flow.",
+      "tip": "",
+      "example": "A profitable company with negative cash flow is a red flag."
+    },
+    {
+      "screenId": 7,
+      "title": "EPS (Earnings Per Share)",
+      "content": "EPS shows profit per share. Higher EPS means better profitability.",
+      "tip": "Rising EPS every year indicates a strong company.",
+      "example": ""
+    },
+    {
+      "screenId": 8,
+      "title": "PE Ratio",
+      "content": "PE = Price / Earnings. Lower PE means undervalued, higher PE means expensive.",
+      "tip": "",
+      "example": "PE 10 is considered cheap; PE 60 is considered premium."
+    },
+    {
+      "screenId": 9,
+      "title": "ROE (Return on Equity)",
+      "content": "ROE measures how effectively a company uses investor money.",
+      "tip": "15% ROE is excellent.",
+      "example": ""
+    },
+    {
+      "screenId": 10,
+      "title": "Debt-to-Equity Ratio",
+      "content": "Shows how much debt a company carries. Higher value means higher risk.",
+      "tip": "Avoid companies with very high debt.",
+      "example": ""
+    },
+    {
+      "screenId": 11,
+      "title": "Promoter Holding",
+      "content": "Higher promoter holding indicates trust and long-term commitment. Falling holding is a red flag.",
+      "tip": "More than 50% promoter holding is a good sign.",
+      "example": ""
+    },
+    {
+      "screenId": 12,
+      "title": "Moat (Competitive Advantage)",
+      "content": "A moat protects a company from competition. It can be brand, patents, cost advantage, or ecosystem.",
+      "tip": "",
+      "example": "Apple's ecosystem is a massive moat."
+    },
+    {
+      "screenId": 13,
+      "title": "Annual Report Reading",
+      "content": "Check growth plans, risks, and management discussion. You don’t need to read all 200 pages.",
+      "tip": "Read key 10 pages for insights.",
+      "example": ""
+    },
+    {
+      "screenId": 14,
+      "title": "Module Summary",
+      "content": "Strong fundamentals lead to strong returns. Use EPS, PE, ROE, D/E. Check cash flow and promoter holding.",
+      "tip": "",
+      "example": ""
+    }
+  ]
+}

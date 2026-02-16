@@ -1,0 +1,77 @@
+{
+  "moduleId": 3,
+  "title": "Introduction to Investing",
+  "totalScreens": 10,
+  "screens": [
+    {
+      "screenId": 1,
+      "title": "Welcome to Investing",
+      "content": "Investing is how normal people build wealth slowly but surely.",
+      "tip": "You don’t need to be rich to start — you get rich by starting.",
+      "example": ""
+    },
+    {
+      "screenId": 2,
+      "title": "What Is Investing?",
+      "content": "Investing means buying assets that grow in value over time, such as stocks, mutual funds, or gold.",
+      "tip": "Investing beats inflation.",
+      "example": ""
+    },
+    {
+      "screenId": 3,
+      "title": "Why Should You Invest?",
+      "content": "Investing helps you grow wealth, beat inflation, achieve goals, and build passive income.",
+      "tip": "",
+      "example": "₹5,000/month SIP → ₹30 lakhs in 20 years."
+    },
+    {
+      "screenId": 4,
+      "title": "Types of Investments",
+      "content": "Investments include equity, debt, mutual funds, gold, and real estate. Each has different risk-return levels.",
+      "tip": "Each category has its own characteristics.",
+      "example": ""
+    },
+    {
+      "screenId": 5,
+      "title": "Risk vs Return",
+      "content": "Higher returns come with higher risk. Understanding your risk appetite is key.",
+      "tip": "",
+      "example": "Small-cap stocks offer high returns but high risk."
+    },
+    {
+      "screenId": 6,
+      "title": "Time in the Market",
+      "content": "Investing rewards patience, not timing. Long-term investors build wealth consistently.",
+      "tip": "The earlier you start, the richer you retire.",
+      "example": ""
+    },
+    {
+      "screenId": 7,
+      "title": "Power of Compounding",
+      "content": "Compounding is interest on interest. It grows money exponentially over time.",
+      "tip": "",
+      "example": "₹1 lakh at 12% becomes ~₹3.1 lakh in 10 years."
+    },
+    {
+      "screenId": 8,
+      "title": "Asset Allocation",
+      "content": "Smart investors mix assets like equity, debt, and gold to reduce risk.",
+      "tip": "Diversification protects your portfolio.",
+      "example": ""
+    },
+    {
+      "screenId": 9,
+      "title": "How Much to Invest?",
+      "content": "Beginners should start with 10–20% of their income and increase slowly as comfort grows.",
+      "tip": "Consistency is more important than amount.",
+      "example": ""
+    },
+    {
+      "screenId": 10,
+      "title": "Module Summary",
+      "content": "Investing is essential for wealth building. Start small, stay consistent, and diversify.",
+      "tip": "",
+      "example": ""
+    }
+  ]
+}

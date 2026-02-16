@@ -1,0 +1,91 @@
+{
+  "moduleId": 5,
+  "title": "Stock Market 101",
+  "totalScreens": 12,
+  "screens": [
+    {
+      "screenId": 1,
+      "title": "Welcome to Stock Market 101",
+      "content": "The stock market is not a casino. It is a marketplace where people buy and sell company ownership.",
+      "tip": "You don’t need to be a finance nerd to understand stocks.",
+      "example": ""
+    },
+    {
+      "screenId": 2,
+      "title": "What Is a Stock?",
+      "content": "A stock is a tiny part of a company you can own. Buying a share makes you a part-owner.",
+      "tip": "",
+      "example": "If you own 10 shares of TCS, you own a microscopic piece of TCS."
+    },
+    {
+      "screenId": 3,
+      "title": "Why Do Companies Issue Shares?",
+      "content": "Companies sell shares to raise money for expansion, R&D, debt repayment, or scaling operations.",
+      "tip": "IPO = company selling ownership to the public for the first time.",
+      "example": ""
+    },
+    {
+      "screenId": 4,
+      "title": "What Is NSE & BSE?",
+      "content": "India has two major stock exchanges: NSE and BSE. They are marketplaces where stock trades happen.",
+      "tip": "",
+      "example": "NSE handles about 90% of total trading volume."
+    },
+    {
+      "screenId": 5,
+      "title": "How Do Stock Prices Move?",
+      "content": "Stock prices move because of demand and supply. More buyers lead to price increases; more sellers lead to price drops.",
+      "tip": "Price reflects emotion + value.",
+      "example": ""
+    },
+    {
+      "screenId": 6,
+      "title": "Market Index (Nifty/Sensex)",
+      "content": "An index represents the top companies in the market. Nifty 50 = top 50 companies, Sensex = top 30.",
+      "tip": "",
+      "example": "If Nifty falls, the whole market usually falls."
+    },
+    {
+      "screenId": 7,
+      "title": "What Is Market Capitalization?",
+      "content": "Market cap represents company size. Large-cap = stable, mid-cap = growth, small-cap = risky.",
+      "tip": "Beginners should start with large-cap stocks.",
+      "example": ""
+    },
+    {
+      "screenId": 8,
+      "title": "Bulls & Bears",
+      "content": "Bull market = rising prices. Bear market = falling prices.",
+      "tip": "",
+      "example": "The 2020 crash was a major bear market."
+    },
+    {
+      "screenId": 9,
+      "title": "What Are Dividends?",
+      "content": "Some companies share profits with their shareholders. This payout is called a dividend.",
+      "tip": "",
+      "example": "₹15/share dividend is directly credited to your bank."
+    },
+    {
+      "screenId": 10,
+      "title": "What Affects Stock Prices?",
+      "content": "Company earnings, government policies, global markets, investor emotions, and news influence stock prices.",
+      "tip": "Don’t react to every small fluctuation.",
+      "example": ""
+    },
+    {
+      "screenId": 11,
+      "title": "Myths About Stock Market",
+      "content": "Common myths: stock market is gambling, you need a lot of money, only experts earn.",
+      "tip": "Smart strategy beats luck.",
+      "example": ""
+    },
+    {
+      "screenId": 12,
+      "title": "Module Summary",
+      "content": "Stocks represent ownership. Prices move due to demand-supply. Indexes reflect economic health. Dividends share profits.",
+      "tip": "",
+      "example": ""
+    }
+  ]
+}

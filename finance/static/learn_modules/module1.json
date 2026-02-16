@@ -1,0 +1,84 @@
+{
+  "moduleId": 1,
+  "title": "Money Basics",
+  "totalScreens": 11,
+  "screens": [
+    {
+      "screenId": 1,
+      "title": "Welcome to Money Basics",
+      "content": "Money controls more of your life than you realize — but nobody teaches you how it works. This module builds your foundation: how money flows, how to track it, and how to stop it from slipping away.",
+      "tip": "This is the most important module for anyone starting their financial journey.",
+      "example": ""
+    },
+    {
+      "screenId": 2,
+      "title": "What Is Money, Really?",
+      "content": "Money is more than notes or numbers — it’s a tool that lets you trade your time, skills, and energy for things you want. It’s also your ability to make choices.",
+      "tip": "",
+      "example": "A ₹10,000 salary is 40–50 hours of your time traded for money."
+    },
+    {
+      "screenId": 3,
+      "title": "The Role of Money in Life",
+      "content": "Money doesn’t automatically bring happiness, but lack of money creates stress. Financial security leads to mental peace.",
+      "tip": "Learn money early → avoid stress later.",
+      "example": ""
+    },
+    {
+      "screenId": 4,
+      "title": "What Is Income?",
+      "content": "Income is money flowing in. It can come from work, business, interest, rent, or investments.",
+      "tip": "",
+      "example": ""
+    },
+    {
+      "screenId": 5,
+      "title": "Types of Income",
+      "content": "There are three major types of income: active, passive, and business income.",
+      "tip": "Your goal is not to earn more… it’s to earn smarter.",
+      "example": "A small YouTube channel earning ₹2,000/month is passive income."
+    },
+    {
+      "screenId": 6,
+      "title": "What Are Expenses?",
+      "content": "Expenses are money flowing out. Understanding them is more important than understanding income because bad expense habits destroy good income.",
+      "tip": "You don’t control your salary — but you fully control your expenses.",
+      "example": ""
+    },
+    {
+      "screenId": 7,
+      "title": "Types of Expenses",
+      "content": "Expenses come in four categories: fixed, variable, wants, and unexpected expenses.",
+      "tip": "",
+      "example": "A Starbucks coffee every day = ₹2,100/month or ₹25,000/year."
+    },
+    {
+      "screenId": 8,
+      "title": "Budgeting (Simple Version)",
+      "content": "A budget simply means telling your money where to go instead of wondering where it went.",
+      "tip": "A good budget increases financial confidence instantly.",
+      "example": ""
+    },
+    {
+      "screenId": 9,
+      "title": "50-30-20 Rule",
+      "content": "The simplest budgeting rule: 50% needs, 30% wants, 20% savings and investments.",
+      "tip": "",
+      "example": "At ₹25,000 income → Save ₹5,000."
+    },
+    {
+      "screenId": 10,
+      "title": "Inflation Explained",
+      "content": "Inflation is slow theft. Prices rise every year and your money loses value.",
+      "tip": "",
+      "example": "At 6% inflation → ₹100 today = ₹94 next year in value."
+    },
+    {
+      "screenId": 11,
+      "title": "Module Summary",
+      "content": "Money is a tool, not a goal. Income is inflow, expenses are outflow. Track expenses to stay in control. Budgeting is non-negotiable. Inflation silently reduces your money.",
+      "tip": "",
+      "example": ""
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "moduleId": 8,
+  "title": "Technical Analysis",
+  "totalScreens": 14,
+  "screens": [
+    {
+      "screenId": 1,
+      "title": "What Is Technical Analysis?",
+      "content": "Technical Analysis studies price charts to understand market psychology and predict movements.",
+      "tip": "TA is based on patterns and probabilities — not magic.",
+      "example": ""
+    },
+    {
+      "screenId": 2,
+      "title": "Price Action Basics",
+      "content": "Price reflects millions of buy and sell decisions. TA believes everything is reflected in price.",
+      "tip": "Before learning indicators, learn price action.",
+      "example": ""
+    },
+    {
+      "screenId": 3,
+      "title": "Types of Charts",
+      "content": "The most common charts are line, bar, and candlestick charts.",
+      "tip": "Candlesticks show price psychology best.",
+      "example": ""
+    },
+    {
+      "screenId": 4,
+      "title": "Candlestick Anatomy",
+      "content": "A candlestick shows open, high, low, and close. Green means buyers dominate, red means sellers dominate.",
+      "tip": "",
+      "example": "A long wick shows price rejection."
+    },
+    {
+      "screenId": 5,
+      "title": "Trends (Major Concept)",
+      "content": "Markets move in uptrend, downtrend, or sideways patterns.",
+      "tip": "Trend is your friend… until it ends.",
+      "example": ""
+    },
+    {
+      "screenId": 6,
+      "title": "Support Levels",
+      "content": "Support is a price zone where buyers step in. Price often bounces from here.",
+      "tip": "",
+      "example": "A stock hitting ₹150 multiple times and bouncing upward."
+    },
+    {
+      "screenId": 7,
+      "title": "Resistance Levels",
+      "content": "Resistance is where sellers step in. Price often falls from here.",
+      "tip": "Avoid buying near resistance.",
+      "example": ""
+    },
+    {
+      "screenId": 8,
+      "title": "Moving Averages (SMA/EMA)",
+      "content": "Moving averages smooth price. SMA is simple; EMA reacts faster.",
+      "tip": "200-day MA is a long-term trend indicator.",
+      "example": ""
+    },
+    {
+      "screenId": 9,
+      "title": "RSI (Relative Strength Index)",
+      "content": "RSI measures momentum. Above 70 = overbought. Below 30 = oversold.",
+      "tip": "",
+      "example": "RSI 80 means price may correct soon."
+    },
+    {
+      "screenId": 10,
+      "title": "MACD Indicator",
+      "content": "MACD shows trend direction and momentum using line crossovers.",
+      "tip": "Works best in trending markets.",
+      "example": ""
+    },
+    {
+      "screenId": 11,
+      "title": "Popular Chart Patterns",
+      "content": "Key patterns include double top, double bottom, cup & handle, and flag patterns.",
+      "tip": "",
+      "example": "Double bottom often indicates trend reversal."
+    },
+    {
+      "screenId": 12,
+      "title": "Breakouts & Fakeouts",
+      "content": "Breakout occurs when price moves beyond levels. Fakeout is a false breakout.",
+      "tip": "Volume confirmation reduces fakeout risk.",
+      "example": ""
+    },
+    {
+      "screenId": 13,
+      "title": "Risk Management in TA",
+      "content": "Important rules: use stop-loss, manage position size, avoid revenge trades.",
+      "tip": "",
+      "example": "Risk only 1–2% of your capital per trade."
+    },
+    {
+      "screenId": 14,
+      "title": "Module Summary",
+      "content": "Technical Analysis helps with timing trades. Learn support/resistance first. Don’t depend solely on indicators.",
+      "tip": "",
+      "example": ""
+    }
+  ]
+}

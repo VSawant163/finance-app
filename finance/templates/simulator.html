@@ -1,0 +1,1086 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<style>
+    /* Dark mode styles */
+    .dark {
+        background-color: #0f172a;
+        color: #e2e8f0;
+    }
+    .dark .card {
+        background-color: #1e293b;
+        border-color: #334155;
+    }
+    .dark input, .dark select {
+        background-color: #334155;
+        color: #e2e8f0;
+        border-color: #475569;
+    }
+    .dark .text-gray-600 {
+        color: #94a3b8;
+    }
+    .dark .text-gray-700 {
+        color: #cbd5e1;
+    }
+    
+    /* Smooth transitions */
+    * {
+        transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+    }
+    
+    /* Tooltip styles */
+    .tooltip {
+        position: relative;
+        display: inline-block;
+        cursor: help;
+    }
+    .tooltip .tooltiptext {
+        visibility: hidden;
+        width: 250px;
+        background-color: #1e293b;
+        color: #fff;
+        text-align: left;
+        border-radius: 6px;
+        padding: 10px;
+        position: absolute;
+        z-index: 1;
+        bottom: 125%;
+        left: 50%;
+        margin-left: -125px;
+        opacity: 0;
+        transition: opacity 0.3s;
+        font-size: 12px;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    }
+    .tooltip:hover .tooltiptext {
+        visibility: visible;
+        opacity: 1;
+    }
+    
+    /* Mobile bottom nav */
+    @media (max-width: 768px) {
+        .mobile-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid #e2e8f0;
+            z-index: 50;
+            padding: 8px 0;
+        }
+        .dark .mobile-nav {
+            background: #1e293b;
+            border-top-color: #334155;
+        }
+    }
+    
+    /* Pulse animation for loading */
+    @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.5; }
+    }
+    .animate-pulse {
+        animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    
+    /* Chart container */
+    .chart-container {
+        position: relative;
+        height: 300px;
+        width: 100%;
+    }
+    
+    @media (max-width: 768px) {
+        .chart-container {
+            height: 250px;
+        }
+    }
+    
+    /* Export buttons */
+    .export-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 16px;
+        border-radius: 6px;
+        font-size: 14px;
+        font-weight: 500;
+        transition: all 0.2s;
+    }
+    .export-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+</style>
+
+<!-- Top Navigation Bar -->
+<nav class="bg-white dark:bg-gray-800 shadow-sm sticky top-0 z-40 -mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+        <div class="flex items-center">
+            <h1 class="text-xl sm:text-2xl font-bold text-blue-600 dark:text-blue-400">
+                📊 Stock Learning Simulator
+            </h1>
+        </div>
+        <div class="flex items-center gap-4">
+            <!-- Dark Mode Toggle -->
+            <button id="darkModeToggle" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                </svg>
+            </button>
+            
+            <!-- Help Button -->
+            <button id="helpBtn" class="hidden sm:block p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+            </button>
+        </div>
+    </div>
+</nav>
+
+<div class="py-6 pb-20 sm:pb-6">
+    
+    <!-- Mode Selector & Presets -->
+    <div class="mb-6 flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center">
+        <div class="w-full sm:w-auto">
+            <label class="block text-sm font-semibold mb-2">Simulator Mode</label>
+            <select id="modeSelect" onchange="switchMode()" class="w-full sm:w-64 border px-4 py-2 rounded-lg">
+                <option value="sip">SIP / Portfolio Simulator</option>
+                <option value="stock">Stock Trading Simulator</option>
+            </select>
+        </div>
+        
+        <div class="w-full sm:w-auto">
+            <label class="block text-sm font-semibold mb-2">Quick Presets</label>
+            <select id="presetSelect" onchange="applyPreset()" class="w-full sm:w-64 border px-4 py-2 rounded-lg">
+                <option value="">Custom Settings</option>
+                <option value="conservative">Conservative (Low Risk)</option>
+                <option value="balanced">Balanced (Medium Risk)</option>
+                <option value="aggressive">Aggressive (High Risk)</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- SIP MODE -->
+    <div id="sipMode">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            
+            <!-- Input Card -->
+            <div class="card bg-white rounded-xl shadow-lg p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-lg font-semibold">SIP Configuration</h2>
+                    <button onclick="resetForm()" class="text-sm text-blue-600 hover:underline">Reset</button>
+                </div>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="flex items-center gap-2 font-semibold mb-2">
+                            Initial Stock Price (₹)
+                            <span class="tooltip">
+                                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <span class="tooltiptext">Starting price of the stock at the beginning of your investment journey.</span>
+                            </span>
+                        </label>
+                        <input id="initial_price" type="number" value="100" class="w-full border px-3 py-2 rounded-lg">
+                    </div>
+
+                    <div>
+                        <label class="flex items-center gap-2 font-semibold mb-2">
+                            Investment Period (Months)
+                            <span class="tooltip">
+                                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <span class="tooltiptext">How long you'll continue investing. Longer periods generally reduce volatility impact.</span>
+                            </span>
+                        </label>
+                        <input id="months" type="number" value="24" class="w-full border px-3 py-2 rounded-lg">
+                    </div>
+
+                    <div>
+                        <label class="flex items-center gap-2 font-semibold mb-2">
+                            Expected Annual Return (%)
+                            <span class="tooltip">
+                                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <span class="tooltiptext">Average yearly growth expected. Indian stocks historically return 12-15% annually.</span>
+                            </span>
+                        </label>
+                        <input id="annual_return" type="number" value="12" step="0.5" class="w-full border px-3 py-2 rounded-lg">
+                    </div>
+
+                    <div>
+                        <label class="flex items-center gap-2 font-semibold mb-2">
+                            Annual Volatility (%)
+                            <span class="tooltip">
+                                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <span class="tooltiptext">How much prices fluctuate. Higher volatility means more risk but potentially higher returns.</span>
+                            </span>
+                        </label>
+                        <input id="annual_vol" type="number" value="20" step="0.5" class="w-full border px-3 py-2 rounded-lg">
+                    </div>
+
+                    <div>
+                        <label class="flex items-center gap-2 font-semibold mb-2">
+                            Monthly Investment (₹)
+                            <span class="tooltip">
+                                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <span class="tooltiptext">Amount invested every month through SIP. Helps average out market volatility.</span>
+                            </span>
+                        </label>
+                        <input id="monthly_investment" type="number" value="1000" class="w-full border px-3 py-2 rounded-lg">
+                    </div>
+
+                    <div>
+                        <label class="flex items-center gap-2 font-semibold mb-2">
+                            Lump Sum Investment (₹)
+                            <span class="tooltip">
+                                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <span class="tooltiptext">One-time investment at the start. Set to 0 for pure SIP strategy.</span>
+                            </span>
+                        </label>
+                        <input id="lump_sum" type="number" value="0" class="w-full border px-3 py-2 rounded-lg">
+                    </div>
+
+                    <button onclick="runSim()" class="w-full bg-blue-600 hover:bg-blue-700 text-white px-4 py-3 rounded-lg font-semibold">
+                        🚀 Run Simulation
+                    </button>
+                    
+                    <div id="loading" class="hidden text-center text-blue-600">
+                        <div class="inline-block animate-pulse">⏳ Running simulation...</div>
+                    </div>
+                    
+                    <div id="error" class="hidden p-3 bg-red-100 dark:bg-red-900 text-red-700 dark:text-red-200 rounded-lg text-sm"></div>
+                </div>
+            </div>
+
+            <!-- Results Card -->
+            <div class="card bg-white rounded-xl shadow-lg p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-semibold">Results & Analytics</h3>
+                    <div class="flex gap-2">
+                        <button onclick="exportPDF()" class="export-btn bg-red-500 hover:bg-red-600 text-white text-xs sm:text-sm px-2 sm:px-3 py-1.5">
+                            📄 PDF
+                        </button>
+                        <button onclick="exportImage()" class="export-btn bg-green-500 hover:bg-green-600 text-white text-xs sm:text-sm px-2 sm:px-3 py-1.5">
+                            🖼️ Image
+                        </button>
+                        <button onclick="exportExcel()" class="export-btn bg-blue-500 hover:bg-blue-600 text-white text-xs sm:text-sm px-2 sm:px-3 py-1.5">
+                            📊 Excel
+                        </button>
+                    </div>
+                </div>
+
+                <div id="summary" class="grid grid-cols-2 gap-4 mb-6 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                    <div class="text-center">
+                        <div class="text-xs text-gray-500 dark:text-gray-400 mb-1">Total Invested</div>
+                        <div class="text-lg font-bold">—</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-xs text-gray-500 dark:text-gray-400 mb-1">Final Value</div>
+                        <div class="text-lg font-bold">—</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-xs text-gray-500 dark:text-gray-400 mb-1">Profit/Loss</div>
+                        <div class="text-lg font-bold">—</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-xs text-gray-500 dark:text-gray-400 mb-1">CAGR</div>
+                        <div class="text-lg font-bold">—</div>
+                    </div>
+                </div>
+
+                <!-- Chart Tabs -->
+                <div class="mb-4">
+                    <div class="flex gap-2 border-b">
+                        <button onclick="switchChart('price')" id="priceTab" class="px-4 py-2 font-semibold border-b-2 border-blue-600 text-blue-600">
+                            Price Chart
+                        </button>
+                        <button onclick="switchChart('portfolio')" id="portfolioTab" class="px-4 py-2 font-semibold border-b-2 border-transparent hover:border-gray-300">
+                            Portfolio Value
+                        </button>
+                        <button onclick="switchChart('comparison')" id="comparisonTab" class="px-4 py-2 font-semibold border-b-2 border-transparent hover:border-gray-300">
+                            Both
+                        </button>
+                    </div>
+                </div>
+
+                <div id="priceChartContainer" class="chart-container">
+                    <canvas id="priceChart"></canvas>
+                </div>
+
+                <div id="portfolioChartContainer" class="chart-container hidden">
+                    <canvas id="portfolioChart"></canvas>
+                </div>
+
+                <div id="comparisonChartContainer" class="chart-container hidden">
+                    <canvas id="comparisonChart"></canvas>
+                </div>
+
+                <!-- Investment Breakdown -->
+                <div id="investmentBreakdown" class="mt-6 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg hidden">
+                    <h4 class="font-semibold mb-3 text-sm">Investment Details</h4>
+                    <div class="space-y-2 text-sm">
+                        <div class="flex justify-between">
+                            <span>Total SIP Investments:</span>
+                            <span id="totalSIP" class="font-semibold">—</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Lump Sum:</span>
+                            <span id="lumpSumDisplay" class="font-semibold">—</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Total Units Purchased:</span>
+                            <span id="totalUnits" class="font-semibold">—</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Average Purchase Price:</span>
+                            <span id="avgPrice" class="font-semibold">—</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- STOCK MODE -->
+    <div id="stockMode" class="hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            
+            <!-- Stock Input Card -->
+            <div class="card bg-white rounded-xl shadow-lg p-6">
+                <h2 class="text-lg font-semibold mb-4">Stock Trade Setup</h2>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="block font-semibold mb-2">Select Stock</label>
+                        <select id="stockSelect" class="w-full border px-3 py-2 rounded-lg">
+                            <option value="RELIANCE">RELIANCE - Reliance Industries</option>
+                            <option value="TCS">TCS - Tata Consultancy Services</option>
+                            <option value="HDFC">HDFC - HDFC Bank</option>
+                            <option value="INFY">INFY - Infosys</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block font-semibold mb-2">Investment Amount (₹)</label>
+                        <input id="stockInvestment" type="number" value="10000" class="w-full border px-3 py-2 rounded-lg">
+                    </div>
+
+                    <div>
+                        <label class="block font-semibold mb-2">Holding Period (Months)</label>
+                        <input id="stockMonths" type="number" value="12" class="w-full border px-3 py-2 rounded-lg">
+                    </div>
+
+                    <button onclick="runStockSim()" class="w-full bg-green-600 hover:bg-green-700 text-white px-4 py-3 rounded-lg font-semibold">
+                        📈 Simulate Trade
+                    </button>
+
+                    <p class="text-xs text-gray-500 dark:text-gray-400">
+                        * Prices are simulated for educational purposes only
+                    </p>
+                    
+                    <div id="stockLoading" class="hidden text-center text-green-600">
+                        <div class="inline-block animate-pulse">⏳ Running simulation...</div>
+                    </div>
+                    
+                    <div id="stockError" class="hidden p-3 bg-red-100 dark:bg-red-900 text-red-700 dark:text-red-200 rounded-lg text-sm"></div>
+                </div>
+            </div>
+
+            <!-- Stock Results Card -->
+            <div class="card bg-white rounded-xl shadow-lg p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-semibold">Stock Performance</h3>
+                    <div class="flex gap-2">
+                        <button onclick="exportStockPDF()" class="export-btn bg-red-500 hover:bg-red-600 text-white text-xs sm:text-sm px-2 sm:px-3 py-1.5">
+                            📄 PDF
+                        </button>
+                        <button onclick="exportStockImage()" class="export-btn bg-green-500 hover:bg-green-600 text-white text-xs sm:text-sm px-2 sm:px-3 py-1.5">
+                            🖼️ Image
+                        </button>
+                    </div>
+                </div>
+
+                <div id="stockSummary" class="grid grid-cols-2 gap-4 mb-6 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                    <div class="col-span-2 text-center">
+                        <div class="text-xs text-gray-500 dark:text-gray-400 mb-1">Stock</div>
+                        <div class="text-lg font-bold">—</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-xs text-gray-500 dark:text-gray-400 mb-1">Investment</div>
+                        <div class="text-lg font-bold">—</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-xs text-gray-500 dark:text-gray-400 mb-1">Final Value</div>
+                        <div class="text-lg font-bold">—</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-xs text-gray-500 dark:text-gray-400 mb-1">Profit/Loss</div>
+                        <div class="text-lg font-bold">—</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-xs text-gray-500 dark:text-gray-400 mb-1">CAGR</div>
+                        <div class="text-lg font-bold">—</div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="stockChart"></canvas>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- Mobile Bottom Navigation -->
+<div class="mobile-nav sm:hidden">
+    <div class="flex justify-around items-center">
+        <button onclick="scrollToTop()" class="flex flex-col items-center text-xs">
+            <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
+            </svg>
+            Top
+        </button>
+        <button onclick="runCurrentSim()" class="flex flex-col items-center text-xs text-blue-600">
+            <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            Run
+        </button>
+        <button onclick="exportCurrentMode()" class="flex flex-col items-center text-xs">
+            <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+            </svg>
+            Export
+        </button>
+        <button onclick="document.getElementById('darkModeToggle').click()" class="flex flex-col items-center text-xs">
+            <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+            </svg>
+            Theme
+        </button>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+    // Global variables
+    let priceChart = null;
+    let portfolioChart = null;
+    let comparisonChart = null;
+    let stockChart = null;
+    let currentSimData = null;
+    let currentStockData = null;
+
+    // Dark mode functionality
+    const darkModeToggle = document.getElementById('darkModeToggle');
+    const htmlElement = document.documentElement;
+
+    // Check for saved theme preference or default to light mode
+    const currentTheme = localStorage.getItem('theme') || 'light';
+    if (currentTheme === 'dark') {
+        htmlElement.classList.add('dark');
+    }
+
+    darkModeToggle.addEventListener('click', () => {
+        htmlElement.classList.toggle('dark');
+        const theme = htmlElement.classList.contains('dark') ? 'dark' : 'light';
+        localStorage.setItem('theme', theme);
+    });
+
+    // Mode switching
+    function switchMode() {
+        const mode = document.getElementById("modeSelect").value;
+        document.getElementById("sipMode").classList.toggle("hidden", mode !== "sip");
+        document.getElementById("stockMode").classList.toggle("hidden", mode !== "stock");
+    }
+
+    // Preset configurations
+    function applyPreset() {
+        const preset = document.getElementById("presetSelect").value;
+        if (!preset) return;
+
+        const presets = {
+            conservative: {
+                annual_return: 8,
+                annual_vol: 12,
+                monthly_investment: 2000,
+                lump_sum: 0
+            },
+            balanced: {
+                annual_return: 12,
+                annual_vol: 20,
+                monthly_investment: 1500,
+                lump_sum: 5000
+            },
+            aggressive: {
+                annual_return: 18,
+                annual_vol: 30,
+                monthly_investment: 1000,
+                lump_sum: 0
+            }
+        };
+
+        const config = presets[preset];
+        document.getElementById('annual_return').value = config.annual_return;
+        document.getElementById('annual_vol').value = config.annual_vol;
+        document.getElementById('monthly_investment').value = config.monthly_investment;
+        document.getElementById('lump_sum').value = config.lump_sum;
+    }
+
+    // Reset form
+    function resetForm() {
+        document.getElementById('initial_price').value = 100;
+        document.getElementById('months').value = 24;
+        document.getElementById('annual_return').value = 12;
+        document.getElementById('annual_vol').value = 20;
+        document.getElementById('monthly_investment').value = 1000;
+        document.getElementById('lump_sum').value = 0;
+        document.getElementById('presetSelect').value = '';
+    }
+
+    // Chart switching
+    function switchChart(type) {
+        document.getElementById('priceChartContainer').classList.add('hidden');
+        document.getElementById('portfolioChartContainer').classList.add('hidden');
+        document.getElementById('comparisonChartContainer').classList.add('hidden');
+
+        document.getElementById('priceTab').classList.remove('border-blue-600', 'text-blue-600');
+        document.getElementById('portfolioTab').classList.remove('border-blue-600', 'text-blue-600');
+        document.getElementById('comparisonTab').classList.remove('border-blue-600', 'text-blue-600');
+
+        if (type === 'price') {
+            document.getElementById('priceChartContainer').classList.remove('hidden');
+            document.getElementById('priceTab').classList.add('border-blue-600', 'text-blue-600');
+        } else if (type === 'portfolio') {
+            document.getElementById('portfolioChartContainer').classList.remove('hidden');
+            document.getElementById('portfolioTab').classList.add('border-blue-600', 'text-blue-600');
+        } else {
+            document.getElementById('comparisonChartContainer').classList.remove('hidden');
+            document.getElementById('comparisonTab').classList.add('border-blue-600', 'text-blue-600');
+        }
+    }
+
+    // Run SIP Simulation
+    async function runSim() {
+        document.getElementById("error").classList.add("hidden");
+        document.getElementById("loading").classList.remove("hidden");
+
+        const data = {
+            mode: "sip",
+            initial_price: parseFloat(document.getElementById("initial_price").value),
+            months: parseInt(document.getElementById("months").value),
+            annual_return: parseFloat(document.getElementById("annual_return").value),
+            annual_volatility: parseFloat(document.getElementById("annual_vol").value),
+            monthly_investment: parseFloat(document.getElementById("monthly_investment").value),
+            lump_sum: parseFloat(document.getElementById("lump_sum").value)
+        };
+
+        if (data.initial_price <= 0 || data.months <= 0 || data.monthly_investment < 0 || data.lump_sum < 0) {
+            showError("Please enter valid positive numbers");
+            return;
+        }
+
+        try {
+            const response = await fetch("/simulator/simulate", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify(data)
+            });
+
+            if (!response.ok) throw new Error("Simulation failed");
+
+            const result = await response.json();
+            currentSimData = result;
+
+            updateSummary(result);
+            updateCharts(result);
+            updateInvestmentBreakdown(result, data);
+            document.getElementById('investmentBreakdown').classList.remove('hidden');
+
+        } catch (error) {
+            showError("Error: " + error.message);
+        } finally {
+            document.getElementById("loading").classList.add("hidden");
+        }
+    }
+
+    // Run Stock Simulation
+    async function runStockSim() {
+        document.getElementById("stockError").classList.add("hidden");
+        document.getElementById("stockLoading").classList.remove("hidden");
+
+        const data = {
+            mode: "stock",
+            stock: document.getElementById("stockSelect").value,
+            investment: parseFloat(document.getElementById("stockInvestment").value),
+            months: parseInt(document.getElementById("stockMonths").value)
+        };
+
+        if (data.investment <= 0 || data.months <= 0) {
+            showStockError("Please enter valid positive numbers");
+            return;
+        }
+
+        try {
+            const response = await fetch("/simulator/simulate", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify(data)
+            });
+
+            if (!response.ok) throw new Error("Simulation failed");
+
+            const result = await response.json();
+            currentStockData = result;
+
+            updateStockSummary(result);
+            updateStockChart(result);
+
+        } catch (error) {
+            showStockError("Error: " + error.message);
+        } finally {
+            document.getElementById("stockLoading").classList.add("hidden");
+        }
+    }
+
+    // Update summary
+    function updateSummary(result) {
+        const cagr = result.cagr ? (result.cagr * 100).toFixed(2) + "%" : "N/A";
+        const profitColor = result.profit >= 0 ? "text-green-600" : "text-red-600";
+
+        document.getElementById("summary").innerHTML = `
+            <div class="text-center">
+                <div class="text-xs text-gray-500 dark:text-gray-400 mb-1">Total Invested</div>
+                <div class="text-lg font-bold">₹${result.total_invested.toLocaleString()}</div>
+            </div>
+            <div class="text-center">
+                <div class="text-xs text-gray-500 dark:text-gray-400 mb-1">Final Value</div>
+                <div class="text-lg font-bold">₹${result.final_value.toLocaleString()}</div>
+            </div>
+            <div class="text-center">
+                <div class="text-xs text-gray-500 dark:text-gray-400 mb-1">Profit/Loss</div>
+                <div class="text-lg font-bold ${profitColor}">₹${result.profit.toLocaleString()}</div>
+            </div>
+            <div class="text-center">
+                <div class="text-xs text-gray-500 dark:text-gray-400 mb-1">CAGR</div>
+                <div class="text-lg font-bold">${cagr}</div>
+            </div>
+        `;
+    }
+
+    // Update stock summary
+    function updateStockSummary(result) {
+        const cagr = result.cagr ? (result.cagr * 100).toFixed(2) + "%" : "N/A";
+        const profitColor = result.profit >= 0 ? "text-green-600" : "text-red-600";
+
+        document.getElementById("stockSummary").innerHTML = `
+            <div class="col-span-2 text-center">
+                <div class="text-xs text-gray-500 dark:text-gray-400 mb-1">Stock</div>
+                <div class="text-lg font-bold">${result.stock}</div>
+            </div>
+            <div class="text-center">
+                <div class="text-xs text-gray-500 dark:text-gray-400 mb-1">Investment</div>
+                <div class="text-lg font-bold">₹${result.total_invested.toLocaleString()}</div>
+            </div>
+            <div class="text-center">
+                <div class="text-xs text-gray-500 dark:text-gray-400 mb-1">Final Value</div>
+                <div class="text-lg font-bold">₹${result.final_value.toLocaleString()}</div>
+            </div>
+            <div class="text-center">
+                <div class="text-xs text-gray-500 dark:text-gray-400 mb-1">Profit/Loss</div>
+                <div class="text-lg font-bold ${profitColor}">₹${result.profit.toLocaleString()}</div>
+            </div>
+            <div class="text-center">
+                <div class="text-xs text-gray-500 dark:text-gray-400 mb-1">CAGR</div>
+                <div class="text-lg font-bold">${cagr}</div>
+            </div>
+        `;
+    }
+
+    // Update investment breakdown
+    function updateInvestmentBreakdown(result, inputs) {
+        const totalSIP = inputs.monthly_investment * inputs.months;
+        const totalUnits = result.final_value / result.prices[result.prices.length - 1];
+        const avgPrice = result.total_invested / totalUnits;
+
+        document.getElementById('totalSIP').textContent = `₹${totalSIP.toLocaleString()}`;
+        document.getElementById('lumpSumDisplay').textContent = `₹${inputs.lump_sum.toLocaleString()}`;
+        document.getElementById('totalUnits').textContent = totalUnits.toFixed(2);
+        document.getElementById('avgPrice').textContent = `₹${avgPrice.toFixed(2)}`;
+    }
+
+    // Update all charts
+    function updateCharts(result) {
+        const isDark = htmlElement.classList.contains('dark');
+        const textColor = isDark ? '#e2e8f0' : '#1f2937';
+        const gridColor = isDark ? '#334155' : '#e5e7eb';
+
+        // Price Chart
+        const priceCtx = document.getElementById("priceChart").getContext("2d");
+        if (priceChart) priceChart.destroy();
+
+        priceChart = new Chart(priceCtx, {
+            type: 'line',
+            data: {
+                labels: result.months.map(m => `M${m}`),
+                datasets: [{
+                    label: 'Stock Price (₹)',
+                    data: result.prices,
+                    borderColor: 'rgb(59, 130, 246)',
+                    backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                    borderWidth: 2,
+                    tension: 0.4,
+                    fill: true,
+                    pointRadius: 2,
+                    pointHoverRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: { color: textColor }
+                    }
+                },
+                scales: {
+                    x: {
+                        ticks: { color: textColor },
+                        grid: { color: gridColor }
+                    },
+                    y: {
+                        ticks: { color: textColor },
+                        grid: { color: gridColor }
+                    }
+                }
+            }
+        });
+
+        // Portfolio Chart
+        const portfolioCtx = document.getElementById("portfolioChart").getContext("2d");
+        if (portfolioChart) portfolioChart.destroy();
+
+        portfolioChart = new Chart(portfolioCtx, {
+            type: 'line',
+            data: {
+                labels: result.months.map(m => `M${m}`),
+                datasets: [{
+                    label: 'Portfolio Value (₹)',
+                    data: result.portfolio,
+                    borderColor: 'rgb(34, 197, 94)',
+                    backgroundColor: 'rgba(34, 197, 94, 0.1)',
+                    borderWidth: 2,
+                    tension: 0.4,
+                    fill: true,
+                    pointRadius: 2,
+                    pointHoverRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: { color: textColor }
+                    }
+                },
+                scales: {
+                    x: {
+                        ticks: { color: textColor },
+                        grid: { color: gridColor }
+                    },
+                    y: {
+                        ticks: { color: textColor },
+                        grid: { color: gridColor }
+                    }
+                }
+            }
+        });
+
+        // Comparison Chart
+        const comparisonCtx = document.getElementById("comparisonChart").getContext("2d");
+        if (comparisonChart) comparisonChart.destroy();
+
+        comparisonChart = new Chart(comparisonCtx, {
+            type: 'line',
+            data: {
+                labels: result.months.map(m => `M${m}`),
+                datasets: [
+                    {
+                        label: 'Stock Price (₹)',
+                        data: result.prices,
+                        borderColor: 'rgb(59, 130, 246)',
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        borderWidth: 2,
+                        tension: 0.4,
+                        yAxisID: 'y',
+                        pointRadius: 1
+                    },
+                    {
+                        label: 'Portfolio Value (₹)',
+                        data: result.portfolio,
+                        borderColor: 'rgb(34, 197, 94)',
+                        backgroundColor: 'rgba(34, 197, 94, 0.1)',
+                        borderWidth: 2,
+                        tension: 0.4,
+                        yAxisID: 'y1',
+                        pointRadius: 1
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'index',
+                    intersect: false
+                },
+                plugins: {
+                    legend: {
+                        labels: { color: textColor }
+                    }
+                },
+                scales: {
+                    x: {
+                        ticks: { color: textColor },
+                        grid: { color: gridColor }
+                    },
+                    y: {
+                        type: 'linear',
+                        display: true,
+                        position: 'left',
+                        ticks: { color: textColor },
+                        grid: { color: gridColor }
+                    },
+                    y1: {
+                        type: 'linear',
+                        display: true,
+                        position: 'right',
+                        ticks: { color: textColor },
+                        grid: { drawOnChartArea: false }
+                    }
+                }
+            }
+        });
+    }
+
+    // Update stock chart
+    function updateStockChart(result) {
+        const isDark = htmlElement.classList.contains('dark');
+        const textColor = isDark ? '#e2e8f0' : '#1f2937';
+        const gridColor = isDark ? '#334155' : '#e5e7eb';
+
+        const ctx = document.getElementById("stockChart").getContext("2d");
+        if (stockChart) stockChart.destroy();
+
+        stockChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: result.months.map(m => `M${m}`),
+                datasets: [
+                    {
+                        label: 'Stock Price (₹)',
+                        data: result.prices,
+                        borderColor: 'rgb(59, 130, 246)',
+                        backgroundColor: 'rgba(59, 130, 246, 0.05)',
+                        borderWidth: 3,
+                        tension: 0.4,
+                        fill: false,
+                        yAxisID: 'y',
+                        pointRadius: 2,
+                        pointHoverRadius: 6
+                    },
+                    {
+                        label: 'Portfolio Value (₹)',
+                        data: result.portfolio,
+                        borderColor: 'rgb(34, 197, 94)',
+                        backgroundColor: 'rgba(34, 197, 94, 0.1)',
+                        borderWidth: 3,
+                        tension: 0.4,
+                        fill: true,
+                        yAxisID: 'y',
+                        pointRadius: 2,
+                        pointHoverRadius: 6
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        labels: { color: textColor }
+                    }
+                },
+                scales: {
+                    x: {
+                        ticks: { color: textColor },
+                        grid: { color: gridColor }
+                    },
+                    y: {
+                        ticks: { color: textColor },
+                        grid: { color: gridColor }
+                    }
+                }
+            }
+        });
+    }
+
+    // Export functions
+    async function exportPDF() {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+
+        doc.setFontSize(20);
+        doc.text('SIP Simulation Report', 20, 20);
+
+        doc.setFontSize(12);
+        doc.text(`Date: ${new Date().toLocaleDateString()}`, 20, 30);
+
+        if (currentSimData) {
+            doc.text(`Total Invested: ₹${currentSimData.total_invested.toLocaleString()}`, 20, 40);
+            doc.text(`Final Value: ₹${currentSimData.final_value.toLocaleString()}`, 20, 50);
+            doc.text(`Profit: ₹${currentSimData.profit.toLocaleString()}`, 20, 60);
+            doc.text(`CAGR: ${currentSimData.cagr ? (currentSimData.cagr * 100).toFixed(2) + '%' : 'N/A'}`, 20, 70);
+
+            const canvas = document.getElementById('priceChart');
+            const imgData = canvas.toDataURL('image/png');
+            doc.addImage(imgData, 'PNG', 20, 80, 170, 80);
+        }
+
+        doc.save('sip-simulation-report.pdf');
+    }
+
+    async function exportImage() {
+        const element = document.getElementById('sipMode');
+        const canvas = await html2canvas(element);
+        const link = document.createElement('a');
+        link.download = 'sip-simulation.png';
+        link.href = canvas.toDataURL();
+        link.click();
+    }
+
+    function exportExcel() {
+        if (!currentSimData) {
+            alert('Please run a simulation first');
+            return;
+        }
+
+        let csv = 'Month,Stock Price,Portfolio Value\n';
+        currentSimData.months.forEach((month, i) => {
+            csv += `${month},${currentSimData.prices[i]},${currentSimData.portfolio[i]}\n`;
+        });
+
+        const blob = new Blob([csv], { type: 'text/csv' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = 'sip-simulation-data.csv';
+        link.click();
+    }
+
+    async function exportStockPDF() {
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF();
+
+        doc.setFontSize(20);
+        doc.text('Stock Trading Report', 20, 20);
+
+        doc.setFontSize(12);
+        doc.text(`Date: ${new Date().toLocaleDateString()}`, 20, 30);
+
+        if (currentStockData) {
+            doc.text(`Stock: ${currentStockData.stock}`, 20, 40);
+            doc.text(`Investment: ₹${currentStockData.total_invested.toLocaleString()}`, 20, 50);
+            doc.text(`Final Value: ₹${currentStockData.final_value.toLocaleString()}`, 20, 60);
+            doc.text(`Profit/Loss: ₹${currentStockData.profit.toLocaleString()}`, 20, 70);
+            doc.text(`CAGR: ${currentStockData.cagr ? (currentStockData.cagr * 100).toFixed(2) + '%' : 'N/A'}`, 20, 80);
+
+            const canvas = document.getElementById('stockChart');
+            const imgData = canvas.toDataURL('image/png');
+            doc.addImage(imgData, 'PNG', 20, 90, 170, 80);
+        }
+
+        doc.save('stock-simulation-report.pdf');
+    }
+
+    async function exportStockImage() {
+        const element = document.getElementById('stockMode');
+        const canvas = await html2canvas(element);
+        const link = document.createElement('a');
+        link.download = 'stock-simulation.png';
+        link.href = canvas.toDataURL();
+        link.click();
+    }
+
+    // Mobile navigation helpers
+    function scrollToTop() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function runCurrentSim() {
+        const mode = document.getElementById("modeSelect").value;
+        if (mode === 'sip') {
+            runSim();
+        } else {
+            runStockSim();
+        }
+    }
+
+    function exportCurrentMode() {
+        const mode = document.getElementById("modeSelect").value;
+        if (mode === 'sip') {
+            exportPDF();
+        } else {
+            exportStockPDF();
+        }
+    }
+
+    // Error handlers
+    function showError(message) {
+        const errorDiv = document.getElementById("error");
+        errorDiv.textContent = message;
+        errorDiv.classList.remove("hidden");
+        document.getElementById("loading").classList.add("hidden");
+    }
+
+    function showStockError(message) {
+        const errorDiv = document.getElementById("stockError");
+        errorDiv.textContent = message;
+        errorDiv.classList.remove("hidden");
+        document.getElementById("stockLoading").classList.add("hidden");
+    }
+
+    // Help modal
+    document.getElementById('helpBtn')?.addEventListener('click', () => {
+        alert('📚 Stock Learning Simulator Help\n\n' +
+              '1. Choose between SIP or Stock Trading mode\n' +
+              '2. Adjust parameters or use presets\n' +
+              '3. Run simulation to see results\n' +
+              '4. Export reports as PDF, Image, or Excel\n' +
+              '5. Switch between light and dark themes\n\n' +
+              'Hover over ⓘ icons for detailed explanations!');
+    });
+</script>
+
+{% endblock %}

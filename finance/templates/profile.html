@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="animate-fadeIn max-w-3xl mx-auto">
+
+  <!-- Title -->
+  <h1 class="text-3xl font-extrabold text-slate-900 dark:text-slate-100 mb-6">
+    Your Profile
+  </h1>
+
+  <!-- Profile Card -->
+  <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow p-8">
+
+    <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6">
+
+      <!-- Avatar -->
+      <div class="w-28 h-28 rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 flex items-center justify-center text-white text-4xl font-bold shadow">
+        {{ user.name[:1].upper() }}
+      </div>
+
+      <!-- User Info -->
+      <div class="flex-1 text-center sm:text-left">
+
+        <h2 class="text-2xl font-bold text-slate-900 dark:text-slate-100">
+          {{ user.name }}
+        </h2>
+
+        <p class="text-slate-600 dark:text-slate-300 mt-1">
+          {{ user.email }}
+        </p>
+
+        <div class="mt-4 inline-flex items-center gap-2 bg-indigo-100 dark:bg-indigo-900/40 text-indigo-700 dark:text-indigo-300 px-3 py-1 rounded-full text-sm font-medium">
+          <span>👤</span> Finance App Member
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Details -->
+    <div class="mt-8 border-t border-slate-200 dark:border-slate-700 pt-6">
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+
+        <div>
+          <p class="text-sm text-slate-500 dark:text-slate-400">Name</p>
+          <p class="text-lg font-semibold text-slate-900 dark:text-slate-100">{{ user.name }}</p>
+        </div>
+
+        <div>
+          <p class="text-sm text-slate-500 dark:text-slate-400">Email</p>
+          <p class="text-lg font-semibold text-slate-900 dark:text-slate-100">{{ user.email }}</p>
+        </div>
+
+        <div>
+          <p class="text-sm text-slate-500 dark:text-slate-400">Account Created</p>
+          <p class="text-lg font-semibold text-slate-900 dark:text-slate-100">
+            {{ user.created_at if user.created_at else '—' }}
+          </p>
+        </div>
+
+        <div>
+          <p class="text-sm text-slate-500 dark:text-slate-400">Tier</p>
+          <p class="text-lg font-semibold text-green-600 dark:text-green-400">
+            Free Plan
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Buttons -->
+    <div class="mt-8 flex justify-end gap-4">
+      <a href="#"
+         class="px-4 py-2 rounded-lg bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-600 transition">
+         Edit Profile
+      </a>
+
+      <a href="{{ url_for('auth.logout') }}"
+         class="px-4 py-2 rounded-lg bg-red-600 text-white hover:bg-red-700 transition">
+         Logout
+      </a>
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,77 @@
+{
+  "moduleId": 4,
+  "title": "Mutual Funds (Beginner Friendly)",
+  "totalScreens": 10,
+  "screens": [
+    {
+      "screenId": 1,
+      "title": "What Are Mutual Funds?",
+      "content": "A mutual fund pools money from many people and invests it professionally.",
+      "tip": "Easiest way for beginners to invest.",
+      "example": ""
+    },
+    {
+      "screenId": 2,
+      "title": "Why Mutual Funds?",
+      "content": "Mutual funds are expert-managed, diversified, easy to start, and low cost.",
+      "tip": "",
+      "example": "₹500 SIP can buy part of 50+ companies."
+    },
+    {
+      "screenId": 3,
+      "title": "Types of Mutual Funds",
+      "content": "There are four major categories: equity funds, debt funds, hybrid funds, and index funds.",
+      "tip": "Equity = growth, debt = stability.",
+      "example": ""
+    },
+    {
+      "screenId": 4,
+      "title": "Index Funds Explained",
+      "content": "Index funds copy Nifty or Sensex. They are low cost, low risk, and provide strong long-term returns.",
+      "tip": "",
+      "example": "Nifty 50 has returned around 12% annually over decades."
+    },
+    {
+      "screenId": 5,
+      "title": "SIP vs Lump Sum",
+      "content": "SIP means monthly investing. Lump sum means a one-time investment.",
+      "tip": "SIP smooths risk through averaging.",
+      "example": ""
+    },
+    {
+      "screenId": 6,
+      "title": "NAV (Net Asset Value)",
+      "content": "NAV is like the price of a mutual fund. It increases as the fund’s value increases.",
+      "tip": "Lower NAV does not mean cheaper or better.",
+      "example": ""
+    },
+    {
+      "screenId": 7,
+      "title": "Expense Ratio",
+      "content": "A small fee charged by the fund. Lower expense ratio is better.",
+      "tip": "Index funds have the lowest expense ratio.",
+      "example": ""
+    },
+    {
+      "screenId": 8,
+      "title": "How to Choose a Mutual Fund?",
+      "content": "Check fund category, past performance, expense ratio, and your investment purpose.",
+      "tip": "",
+      "example": "For long-term growth → choose an index fund."
+    },
+    {
+      "screenId": 9,
+      "title": "Common Beginner Mistakes",
+      "content": "Beginners often start too late, pick too many funds, or expect quick returns.",
+      "tip": "Stay consistent for 3+ years.",
+      "example": ""
+    },
+    {
+      "screenId": 10,
+      "title": "Module Summary",
+      "content": "Mutual funds are beginner-friendly. SIPs build wealth slowly. Index funds are a top choice.",
+      "tip": "",
+      "example": ""
+    }
+  ]
+}

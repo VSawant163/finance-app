@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1 class="text-3xl font-bold mb-4">📈 Stock Simulator</h1>
+<p class="text-gray-600 mb-6">
+    Practice stock investing using simulated market data.
+</p>
+
+<div class="grid grid-cols-3 gap-6">
+
+    <!-- STOCK SELECTOR -->
+    <div class="bg-white p-5 rounded-xl shadow">
+        <h3 class="font-semibold mb-3">Select Stock</h3>
+
+        <select id="stock" class="w-full border rounded px-3 py-2">
+            {% for symbol, stock in stocks.items() %}
+            <option value="{{ symbol }}">
+                {{ symbol }} — {{ stock.name }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <button onclick="loadStock()"
+                class="mt-4 bg-blue-600 text-white px-4 py-2 rounded w-full">
+            Load Stock
+        </button>
+    </div>
+
+    <!-- CHART -->
+    <div class="col-span-2 bg-white p-6 rounded-xl shadow">
+        <canvas id="stockChart" height="200"></canvas>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+let stockChart = null;
+
+function loadStock() {
+    const symbol = document.getElementById("stock").value;
+
+    fetch(`/simulator/stock-data/${symbol}`)
+        .then(res => res.json())
+        .then(data => {
+            if (stockChart) stockChart.destroy();
+
+            const ctx = document.getElementById("stockChart").getContext("2d");
+            stockChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: data.labels,
+                    datasets: [{
+                        label: symbol + " Price",
+                        data: data.prices,
+                        borderWidth: 2,
+                        tension: 0.2
+                    }]
+                }
+            });
+        });
+}
+</script>
+
+{% endblock %}
